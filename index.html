@@ -1,3 +1,12 @@
+Read 
+Completed with input: {
+  "path": "/Users/dtytf/Proyecto pagina info/Index.html",
+  "forceReadLargeFiles": true
+}
+
+Aquí tienes el código completo actualizado para copiar. La barra superior está desactivada y la cinta inferior está más delgada y desplazada hacia abajo.
+
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -24,7 +33,7 @@
     #contenedor-banner {
       position: relative;
       width: 1920px;
-      height: 390px;
+      height: 388px;
       transform-origin: top left;
       background-color: #000000;
       color: #ffffff;
@@ -39,15 +48,16 @@
       width: 1920px;
       height: 388px;
       z-index: 1;
+      overflow: hidden;
       pointer-events: none;
     }
 
     #capa-video iframe {
       position: absolute;
       top: 50%;
-      left: 0px;
+      left: 0;
       width: 1920px;
-      height: 500px;
+      height: 1080px;
       border: none;
       display: block;
       transform: translateY(-50%);
@@ -154,10 +164,10 @@
     /* CAPA 4 (Base inferior): Cintilla de 50 px con UAT EN VIVO + Hora + Clima fijos */
     #cintilla-inferior {
       position: absolute;
-      bottom: 0;
+      bottom: -4px;
       left: 0;
       width: 1920px;
-      height: 40px;
+      height: 46px;
       background: linear-gradient(90deg, rgba(217, 93, 0, 0.94) 0%, rgba(240, 116, 0, 0.94) 100%);
       color: #ffffff;
       display: flex;
@@ -223,6 +233,10 @@
       0% { transform: translateX(0%); }
       100% { transform: translateX(-100%); }
     }
+
+    #barra-superior-flotante {
+      display: none;
+    }
   </style>
 </head>
 <body>
@@ -231,7 +245,19 @@
     <!-- CAPA 1: Video YouTube 1920 x 388 a todo lo ancho -->
     <div id="capa-video"></div>
 
-  
+    <!-- CAPA 2: Logo UAT PNG + Avisos superiores (opcionales) -->
+    <div id="barra-superior-flotante">
+      <div class="grupo-izquierdo-superior">
+        <div class="contenedor-logo-png">
+          <img id="logo-uat-img" alt="Logotipo UAT" />
+          <span id="respaldo-logo" class="respaldo-logo">UAT</span>
+        </div>
+        <div id="caja-aviso" class="caja-aviso-flotante">
+          <div id="texto-aviso">Universidad Autónoma de Tamaulipas</div>
+        </div>
+      </div>
+      <span class="etiqueta-temporada">❄️ Diciembre 2026</span>
+    </div>
 
     <!-- CAPA 3: Nieve cayendo -->
     <canvas id="nieve-canvas" width="1920" height="388"></canvas>
@@ -256,7 +282,7 @@
     // =========================================================
 
     // Enlace directo a tu logotipo PNG de la UAT (déjalo vacío "" para mostrar el distintivo "UAT")
-    const LOGO_UAT_PNG = " ";
+    const LOGO_UAT_PNG = "";
 
     // Lista de videos de YouTube en formato 1920x388 (pega las URLs completas)
     const VIDEOS_YOUTUBE = [
@@ -439,3 +465,4 @@
   </script>
 </body>
 </html>
+```
