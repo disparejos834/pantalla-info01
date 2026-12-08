@@ -1,12 +1,3 @@
-Read 
-Completed with input: {
-  "path": "/Users/dtytf/Proyecto pagina info/Index.html",
-  "forceReadLargeFiles": true
-}
-
-Aquí tienes el código completo actualizado para copiar. La barra superior está desactivada y la cinta inferior está más delgada y desplazada hacia abajo.
-
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -213,6 +204,7 @@ Aquí tienes el código completo actualizado para copiar. La barra superior est�
     }
 
     .cintilla-pista {
+      position: relative;
       flex-grow: 1;
       overflow: hidden;
       white-space: nowrap;
@@ -221,8 +213,10 @@ Aquí tienes el código completo actualizado para copiar. La barra superior est�
     }
 
     #cintilla-contenido {
+      position: absolute;
+      top: 50%;
+      left: 100%;
       display: inline-block;
-      padding-left: 100%;
       font-size: 22px;
       font-weight: 600;
       letter-spacing: 0.5px;
@@ -230,8 +224,8 @@ Aquí tienes el código completo actualizado para copiar. La barra superior est�
     }
 
     @keyframes desplazarCintilla {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-100%); }
+      0% { left: 100%; transform: translate(0, -50%); }
+      100% { left: 0; transform: translate(-100%, -50%); }
     }
 
     #barra-superior-flotante {
@@ -465,4 +459,3 @@ Aquí tienes el código completo actualizado para copiar. La barra superior est�
   </script>
 </body>
 </html>
-```
